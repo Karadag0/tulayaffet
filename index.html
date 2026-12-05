@@ -1,0 +1,919 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sana Söylemek İstediklerim... ❤️ | Tülay</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-dark: #070506;
+      --rose-gold: #e4afa0;
+      --rose-gold-light: #f8dad1;
+      --rose-gold-dark: #b37464;
+      --glass-bg: rgba(20, 14, 16, 0.68);
+      --glass-border: rgba(228, 175, 160, 0.24);
+      --text-main: #fbf5f3;
+      --text-muted: #d2c0bb;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      min-height: 100vh;
+      background: radial-gradient(circle at 50% 20%, #170e11 0%, var(--bg-dark) 75%);
+      color: var(--text-main);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow-x: hidden;
+      position: relative;
+      padding: 20px;
+    }
+
+    /* Arka Plan Romantik Işık Huzmeleri */
+    .ambient-orb {
+      position: fixed;
+      border-radius: 50%;
+      filter: blur(95px);
+      z-index: 0;
+      opacity: 0.38;
+      pointer-events: none;
+      animation: floatOrb 14s infinite alternate ease-in-out;
+    }
+
+    .orb-1 {
+      width: 360px;
+      height: 360px;
+      background: radial-gradient(circle, var(--rose-gold), transparent 70%);
+      top: -90px;
+      left: -90px;
+    }
+
+    .orb-2 {
+      width: 420px;
+      height: 420px;
+      background: radial-gradient(circle, var(--rose-gold-dark), transparent 70%);
+      bottom: -110px;
+      right: -110px;
+      animation-delay: -6s;
+    }
+
+    .orb-3 {
+      width: 260px;
+      height: 260px;
+      background: radial-gradient(circle, rgba(248, 218, 209, 0.45), transparent 70%);
+      top: 45%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      animation: pulseGlow 6s infinite alternate ease-in-out;
+    }
+
+    @keyframes floatOrb {
+      0% { transform: translate(0, 0) scale(1); }
+      100% { transform: translate(35px, 45px) scale(1.15); }
+    }
+
+    @keyframes pulseGlow {
+      0% { opacity: 0.15; transform: translate(-50%, -50%) scale(0.9); }
+      100% { opacity: 0.35; transform: translate(-50%, -50%) scale(1.2); }
+    }
+
+    /* Yıldızlar & Işık Tozları Canvas */
+    #starCanvas {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    /* Ana Glassmorphism Kartı */
+    .glass-card {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      max-width: 650px;
+      background: var(--glass-bg);
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+      border: 1px solid var(--glass-border);
+      border-radius: 30px;
+      padding: 40px 30px;
+      box-shadow: 0 30px 70px rgba(0, 0, 0, 0.8), inset 0 0 30px rgba(228, 175, 160, 0.07);
+      transition: all 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* Gizli Log Tetikleyici (Sağ Üst Kalp) */
+    .secret-trigger {
+      position: absolute;
+      top: 20px;
+      right: 24px;
+      font-size: 14px;
+      opacity: 0.4;
+      cursor: pointer;
+      user-select: none;
+      transition: opacity 0.3s, transform 0.3s;
+      z-index: 5;
+    }
+    .secret-trigger:hover { opacity: 0.9; transform: scale(1.15); }
+
+    /* Ekran Geçişleri */
+    .step-screen {
+      display: none;
+      opacity: 0;
+    }
+
+    .step-screen.active {
+      display: block;
+      animation: romanticReveal 0.85s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    @keyframes romanticReveal {
+      0% {
+        opacity: 0;
+        transform: translateY(22px) scale(0.98);
+        filter: blur(4px);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+        filter: blur(0);
+      }
+    }
+
+    .badge {
+      display: inline-block;
+      font-size: 11px;
+      letter-spacing: 2.4px;
+      text-transform: uppercase;
+      color: var(--rose-gold);
+      border: 1px solid rgba(228, 175, 160, 0.35);
+      padding: 6px 16px;
+      border-radius: 999px;
+      margin-bottom: 20px;
+      background: rgba(228, 175, 160, 0.08);
+    }
+
+    h1, h2 {
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 600;
+      color: var(--rose-gold-light);
+      line-height: 1.25;
+      margin-bottom: 16px;
+    }
+
+    h1 { font-size: 2.35rem; }
+    h2 { font-size: 1.95rem; }
+
+    .italic-accent {
+      font-style: italic;
+      color: var(--rose-gold);
+    }
+
+    p.intro-text {
+      color: var(--text-muted);
+      font-size: 1.03rem;
+      line-height: 1.78;
+      margin-bottom: 30px;
+      max-width: 520px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    /* Kalp Atışı İkonu */
+    .heartbeat-icon {
+      font-size: 2.4rem;
+      display: inline-block;
+      margin-bottom: 14px;
+      animation: softBeat 1.8s infinite ease-in-out;
+      filter: drop-shadow(0 0 14px rgba(228, 175, 160, 0.45));
+    }
+
+    @keyframes softBeat {
+      0%, 100% { transform: scale(1); }
+      18% { transform: scale(1.18); }
+      35% { transform: scale(1.04); }
+      52% { transform: scale(1.14); }
+    }
+
+    /* İlerleme Noktaları */
+    .progress-dots {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      margin-bottom: 24px;
+    }
+    .dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: rgba(228, 175, 160, 0.25);
+      transition: all 0.4s ease;
+    }
+    .dot.active {
+      width: 22px;
+      border-radius: 99px;
+      background: var(--rose-gold);
+      box-shadow: 0 0 10px rgba(228, 175, 160, 0.6);
+    }
+
+    /* 3D Mühürlü Zarf (Adım 4) */
+    .envelope-wrapper {
+      margin: 18px auto 28px;
+      width: 270px;
+      height: 175px;
+      position: relative;
+      cursor: pointer;
+      perspective: 1000px;
+      transition: transform 0.4s ease;
+    }
+    .envelope-wrapper:hover {
+      transform: translateY(-4px) scale(1.02);
+    }
+
+    .envelope-body {
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(145deg, #24171a 0%, #160e10 100%);
+      border: 1px solid rgba(228, 175, 160, 0.4);
+      border-radius: 16px;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.7), inset 0 0 20px rgba(228, 175, 160, 0.08);
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      padding-bottom: 18px;
+    }
+
+    .envelope-flap {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 98px;
+      background: linear-gradient(180deg, rgba(228, 175, 160, 0.28) 0%, rgba(179, 116, 100, 0.14) 100%);
+      clip-path: polygon(0 0, 100% 0, 50% 100%);
+      transform-origin: top center;
+      transition: transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+      z-index: 2;
+      border-top: 1px solid rgba(248, 218, 209, 0.5);
+    }
+
+    .envelope-wrapper.opened .envelope-flap {
+      transform: rotateX(180deg);
+    }
+
+    .wax-seal {
+      position: absolute;
+      top: 66px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 54px;
+      height: 54px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 30% 30%, #f5cfc3, #b57363);
+      box-shadow: 0 6px 20px rgba(228, 175, 160, 0.55);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.35rem;
+      color: #1a0f11;
+      z-index: 3;
+      transition: all 0.5s ease;
+      animation: sealPulse 2.2s infinite ease-in-out;
+    }
+
+    .envelope-wrapper.opened .wax-seal {
+      opacity: 0;
+      transform: translateX(-50%) scale(1.4);
+    }
+
+    @keyframes sealPulse {
+      0%, 100% { box-shadow: 0 6px 20px rgba(228, 175, 160, 0.45); }
+      50% { box-shadow: 0 6px 32px rgba(248, 218, 209, 0.85); }
+    }
+
+    .envelope-label {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 1.15rem;
+      color: var(--rose-gold-light);
+      letter-spacing: 0.5px;
+      z-index: 1;
+    }
+
+    /* Mektup Alanı */
+    .letter-box {
+      max-height: 50vh;
+      overflow-y: auto;
+      padding: 18px 16px 20px 14px;
+      margin-bottom: 24px;
+      text-align: left;
+      font-size: 0.98rem;
+      line-height: 1.85;
+      color: #f6eeec;
+      background: rgba(255, 255, 255, 0.02);
+      border-radius: 18px;
+      border: 1px solid rgba(228, 175, 160, 0.14);
+    }
+
+    .letter-box::-webkit-scrollbar {
+      width: 5px;
+    }
+    .letter-box::-webkit-scrollbar-track {
+      background: rgba(255, 255, 255, 0.02);
+      border-radius: 10px;
+    }
+    .letter-box::-webkit-scrollbar-thumb {
+      background: rgba(228, 175, 160, 0.4);
+      border-radius: 10px;
+    }
+
+    /* Dinamik Soru / İkna Metni */
+    .dynamic-prompt {
+      text-align: center;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.32rem;
+      font-weight: 600;
+      color: var(--rose-gold-light);
+      margin-bottom: 22px;
+      min-height: 54px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: opacity 0.35s ease, transform 0.35s ease;
+    }
+
+    /* Butonlar */
+    .btn-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .btn {
+      border: none;
+      outline: none;
+      cursor: pointer;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-weight: 600;
+      font-size: 0.95rem;
+      padding: 14px 28px;
+      border-radius: 16px;
+      transition: all 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--rose-gold-light) 0%, var(--rose-gold) 50%, var(--rose-gold-dark) 100%);
+      color: #160c0e;
+      box-shadow: 0 10px 28px rgba(228, 175, 160, 0.32);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 36px rgba(228, 175, 160, 0.52);
+    }
+
+    .btn-secondary {
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--text-muted);
+      border: 1px solid rgba(228, 175, 160, 0.25);
+    }
+
+    .btn-secondary:hover {
+      background: rgba(255, 255, 255, 0.09);
+      color: var(--text-main);
+    }
+
+    /* Final Ekranı */
+    .final-heart {
+      font-size: 3.6rem;
+      margin-bottom: 14px;
+      display: inline-block;
+      animation: softBeat 1.5s infinite ease-in-out;
+      filter: drop-shadow(0 0 20px rgba(228, 175, 160, 0.6));
+    }
+
+    .re-read-btn {
+      margin-top: 22px;
+      background: transparent;
+      border: 1px solid rgba(228, 175, 160, 0.28);
+      color: var(--text-muted);
+      font-size: 0.82rem;
+      padding: 8px 18px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.3s;
+    }
+    .re-read-btn:hover {
+      color: var(--rose-gold-light);
+      border-color: var(--rose-gold);
+    }
+
+    /* Gizli Log Modalı */
+    .log-modal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.88);
+      z-index: 99;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .log-modal.open { display: flex; }
+    .log-content {
+      background: #140e10;
+      border: 1px solid var(--rose-gold);
+      border-radius: 22px;
+      padding: 24px;
+      width: 100%;
+      max-width: 500px;
+      max-height: 80vh;
+      overflow-y: auto;
+    }
+    .log-item {
+      font-size: 0.82rem;
+      padding: 9px 0;
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+      color: var(--text-muted);
+    }
+    .log-item strong { color: var(--rose-gold); }
+
+    @media (max-width: 480px) {
+      .glass-card { padding: 32px 20px; border-radius: 24px; }
+      h1 { font-size: 1.95rem; }
+      h2 { font-size: 1.65rem; }
+      .letter-box { font-size: 0.94rem; max-height: 48vh; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="ambient-orb orb-1"></div>
+  <div class="ambient-orb orb-2"></div>
+  <div class="ambient-orb orb-3"></div>
+  <canvas id="starCanvas"></canvas>
+
+  <div class="glass-card">
+    <span class="secret-trigger" id="secretHeart" title="❤️">❤️</span>
+
+    <!-- ADIM 1: SESSİZLİĞİN İÇİNDEN -->
+    <div class="step-screen active" id="step1" style="text-align: center;">
+      <div class="progress-dots">
+        <span class="dot active"></span>
+        <span class="dot"></span>
+        <span class="dot"></span>
+        <span class="dot"></span>
+      </div>
+      <div class="heartbeat-icon">🤍</div>
+      <span class="badge">Sadece Senin İçin</span>
+      <h1>Tülay... <span class="italic-accent">Bazen kalp susmaz.</span></h1>
+      <p class="intro-text">
+        Kaç gündür aramızda derin bir sessizlik var. Ama bazı şeyler sustukça kaybolmuyor; 
+        aksine içimde büyüyüp sana ulaşmak için bir yol arıyor.
+      </p>
+      <div class="btn-group">
+        <button class="btn btn-primary" onclick="goStep(2, '1. Ekran: Kalbini Dinle butonuna bastı')">
+          Kalbimi Dinlemeye Hazırım ✨
+        </button>
+      </div>
+    </div>
+
+    <!-- ADIM 2: ÖZLEM VE HATIRALAR -->
+    <div class="step-screen" id="step2" style="text-align: center;">
+      <div class="progress-dots">
+        <span class="dot"></span>
+        <span class="dot active"></span>
+        <span class="dot"></span>
+        <span class="dot"></span>
+      </div>
+      <div class="heartbeat-icon">✨</div>
+      <span class="badge">Bir An Durup Düşün</span>
+      <h2>Birlikte güldüğümüz o anları <span class="italic-accent">özledim...</span></h2>
+      <p class="intro-text">
+        Konuşmalarımızı, birbirimize anlattığımız en küçük detayları ve yan yana olduğumuzdaki o huzuru... 
+        İnan bana, aklımın bir köşesinde hep sen vardın.
+      </p>
+      <div class="btn-group">
+        <button class="btn btn-primary" onclick="goStep(3, '2. Ekran: Devam Et butonuna bastı')">
+          Devam Et 🤍
+        </button>
+      </div>
+    </div>
+
+    <!-- ADIM 3: HESAPLAŞMA DEĞİL, ANLAYIŞ -->
+    <div class="step-screen" id="step3" style="text-align: center;">
+      <div class="progress-dots">
+        <span class="dot"></span>
+        <span class="dot"></span>
+        <span class="dot active"></span>
+        <span class="dot"></span>
+      </div>
+      <div class="heartbeat-icon">🕊️</div>
+      <span class="badge">Hiçbir Gurur Yok</span>
+      <h2>Kimin haklı olduğunun <span class="italic-accent">hiçbir önemi yok.</span></h2>
+      <p class="intro-text">
+        Burada ne bir suçlama var, ne de geçmişin hesabını sormak... 
+        Sadece kırgınlıkların gölgesinde seni kaybetmek istemeyen bir kalp var.
+      </p>
+      <div class="btn-group">
+        <button class="btn btn-primary" onclick="goStep(4, '3. Ekran: Mektuba Ulaş butonuna bastı')">
+          Sana Yazdıklarımı Gör 💌
+        </button>
+      </div>
+    </div>
+
+    <!-- ADIM 4: MÜHÜRLÜ ZARF (HEYECAN DORUKTA) -->
+    <div class="step-screen" id="step4" style="text-align: center;">
+      <div class="progress-dots">
+        <span class="dot"></span>
+        <span class="dot"></span>
+        <span class="dot"></span>
+        <span class="dot active"></span>
+      </div>
+      <span class="badge">Mühürlü Mektup</span>
+      <h2>İçimden geçen her şey <span class="italic-accent">bu zarfın içinde...</span></h2>
+      <p class="intro-text" style="margin-bottom: 12px;">
+        Hiçbir filtre olmadan, en saf duygularımla yazdım. Okumak için mühre dokun.
+      </p>
+
+      <div class="envelope-wrapper" id="envelopeBox" onclick="openEnvelope()">
+        <div class="envelope-flap"></div>
+        <div class="wax-seal">❤️</div>
+        <div class="envelope-body">
+          <span class="envelope-label">Tülay'a Özel...</span>
+        </div>
+      </div>
+
+      <div class="btn-group">
+        <button class="btn btn-primary" onclick="openEnvelope()">
+          Mührü Aç ve Oku 💌
+        </button>
+      </div>
+    </div>
+
+    <!-- ADIM 5: ANA MEKTUP VE ETKİLEŞİMLİ KARAR -->
+    <div class="step-screen" id="step5">
+      <div style="text-align: center;">
+        <span class="badge">Kalbimden Sana</span>
+      </div>
+      
+      <div class="letter-box" id="letterBox">
+        Tülay sana şu an ne yazacağımı nasıl başlayacağımı gerçekten bilmiyorum ama içimde kalanları artık sana anlatmak istiyorum çünkü kaç gündür böyle olmak ikimize de iyi gelmiyor bence ikimiz de bazı şeyleri yanlış yaptık benim de hatalarım oldu bunu hiçbir zaman inkar etmiyorum belki bazı şeyleri yanlış söyledim belki bazı konularda seni anlamakta geç kaldım ama açıkçası sadece benim hatalı olduğumu da düşünmüyorum senin de bazı davranışların beni kırdı benim de içime attığım söyleyemediğim şeyler oldu ama ben bunları birbirimize karşı bir hesaplaşmaya dönüştürmek istemiyorum çünkü benim için önemli olan kimin daha haklı olduğu değil ikimizin de birbirini anlayabilmesi ben seninle tartışmak birbirimizi suçlamak ya da sürekli geçmişte ne yaşandığını konuşmak istemiyorum ben sadece aramızın yeniden düzelmesini istiyorum çünkü sen benim için değerlisin ve bunu bir tartışmayla kaybetmek istemiyorum kaç gündür konuşmuyoruz ama inan bana aklımın bir köşesinde hep sen varsın bazen yazmak istiyorum ama ne diyeceğimi bilemiyorum bazen de acaba sen ne düşünüyorsun diye kendi kendime düşünüyorum seni özlüyorum konuşmalarımızı birbirimize anlattığımız şeyleri birlikte güldüğümüz zamanları özlüyorum belki sen de kırgınsın belki senin de bana söylemek istediğin şeyler var ve ben bunları gerçekten dinlemek istiyorum ama benim de anlaşılmaya ihtiyacım olduğunu bilmeni istiyorum çünkü bir ilişkide ya da birbirine değer veren iki insan arasında her şey tek kişinin çabasıyla düzelmiyor ikimizin de birbirine adım atması gerekiyor ben kendi hatalarımı kabul ediyorum ve gerektiğinde düzeltmek için çabalamaya da hazırım ama senden de aynı anlayışı görmek istiyorum birbirimizi kırmak yerine anlamaya çalışalım istiyorum yaşananları tamamen unutalım demiyorum ama güzel olan şeyleri de bir kenara atmayalım istiyorum ben seninle yeniden eskisi gibi konuşabilmeyi birbirimize güzel şeyler söyleyebilmeyi yine hayatımızda birbirimize yer verebilmeyi istiyorum sana karşı hissettiklerim bir anda değişmedi hâlâ seni önemsiyorum hâlâ hayatımda olmanı istiyorum ve hâlâ bizim için güzel şeyler olabileceğine inanıyorum belki ikimiz de biraz sakinleşmeye biraz birbirimizi dinlemeye ihtiyaç duyduk ama artık bu sessizliğin aramızda daha fazla mesafe oluşturmasını istemiyorum ben sana içimden geçenleri olduğu gibi yazdım senden tek isteğim senin de ne hissettiğini bana açıkça anlatman çünkü ben bu işi tek başıma haklı çıkmaya çalışarak değil ikimizin de birbirini anlamasıyla çözmek istiyorum seni gerçekten özledim ve eğer sen de istiyorsan birbirimizi kırmadan yeniden güzel bir başlangıç yapabiliriz ❤️
+      </div>
+
+      <div class="dynamic-prompt" id="dynamicPrompt">
+        Birbirimizi kırmadan yeniden güzel bir başlangıç yapalım mı?
+      </div>
+
+      <div class="btn-group" id="decisionGroup">
+        <button class="btn btn-primary" id="yesBtn" onclick="acceptStart()">
+          Evet, yeniden başlayalım ❤️
+        </button>
+        <button class="btn btn-secondary" id="noBtn" onclick="rejectAttempt()">
+          Biraz daha düşünmeliyim...
+        </button>
+      </div>
+    </div>
+
+    <!-- ADIM 6: EVET SONRASI FİNAL & KAYAN YILDIZLAR -->
+    <div class="step-screen" id="step6" style="text-align: center;">
+      <div class="final-heart">❤️✨</div>
+      <span class="badge">Yeni Bir Başlangıç</span>
+      <h1>İyi ki varsın <span class="italic-accent">Tülay...</span></h1>
+      <p class="intro-text" style="margin-bottom: 18px;">
+        Bu sessizliği bitirdiğin ve kalbime yeniden dokunduğun için çok mutluyum. 
+        Şu an gökyüzünde kayan her yıldız gibi, bizim hikayemizin de yeniden en güzel haliyle parlayacağına inanıyorum.
+      </p>
+      <p style="color: var(--rose-gold-light); font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 1.3rem;">
+        Şimdi bana yazmanı veya sadece bir kalp bırakmanı bekliyorum... 💫
+      </p>
+      <button class="re-read-btn" onclick="goStep(5, 'Final Ekranı: Mektubu Tekrar Oku butonuna bastı')">
+        Mektubu Tekrar Oku
+      </button>
+    </div>
+  </div>
+
+  <!-- GİZLİ YÖNETİCİ LOG PANELİ -->
+  <div class="log-modal" id="logModal">
+    <div class="log-content">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:15px;">
+        <h3 style="color:var(--rose-gold); font-size:1.1rem;">📊 Tıklama Kayıtları (Canlı Log)</h3>
+        <button onclick="document.getElementById('logModal').classList.remove('open')" style="background:none; border:none; color:#fff; font-size:1.2rem; cursor:pointer;">✕</button>
+      </div>
+      <div id="logList">Henüz kayıt yok.</div>
+    </div>
+  </div>
+
+  <script>
+    const FORMSPREE_ENDPOINT = "https://formspree.io/f/xbgyjgpp";
+
+    let noClickCount = 0;
+    let yesScale = 1;
+    let noScale = 1;
+    let envelopeOpened = false;
+    const sessionLogs = [];
+
+    const persuasionMessages = [
+      "Emin misin? Birbirimizi kırmadan konuşmayı gerçekten hak ediyoruz...",
+      "Geçmişteki kırgınlıkları geride bırakıp sadece birbirimizi dinlesek?",
+      "Sensiz geçen her gün aramızdaki mesafeyi biraz daha büyütüyor...",
+      "Sadece bir adım atman yeterli, gerisini birlikte güzelleştiririz ❤️",
+      "Bak kalbim bile 'Hayır' demene izin vermek istemiyor :)",
+      "Seni gerçekten özledim Tülay, bu hikayeyi yarım bırakmayalım...",
+      "Kimin haklı olduğu değil, ikimizin mutlu olması önemli değil mi?",
+      "Son bir şans... Gel her şeyi en baştan, daha güzel kuralım ✨",
+      "Artık 'Hayır' seçeneği kalmadı gibi görünüyor kalbimde ❤️"
+    ];
+
+    const noButtonTexts = [
+      "Hâlâ emin değilim...",
+      "Biraz daha düşünsem?",
+      "Zor karar...",
+      "Bilmiyorum ki...",
+      "Emin değilim işte",
+      "Küçülüyorum bak...",
+      "Neredeyse kayboldum",
+      "Basma artık bana :)",
+      "Evet'e basmalısın ❤️"
+    ];
+
+    function recordAction(actionName, extraDetail = "") {
+      const now = new Date();
+      const timeString = now.toLocaleString("tr-TR", {
+        day: "2-digit",
+        month: "2-digit",
+        year: "numeric",
+        hour: "2-digit",
+        minute: "2-digit",
+        second: "2-digit"
+      });
+
+      const logEntry = {
+        zaman: timeString,
+        eylem: actionName,
+        detay: extraDetail,
+        hayirSayisi: noClickCount
+      };
+
+      sessionLogs.push(logEntry);
+      updateLocalLogUI();
+
+      fetch(FORMSPREE_ENDPOINT, {
+        method: "POST",
+        keepalive: true,
+        headers: {
+          "Content-Type": "application/json",
+          "Accept": "application/json"
+        },
+        body: JSON.stringify({
+          _subject: `Tülay Site Bildirimi: ${actionName}`,
+          Tarih_Saat: timeString,
+          Basilan_Buton: actionName,
+          Detay: extraDetail,
+          Toplam_Hayir_Tiklamasi: noClickCount,
+          Cihaz_Bilgisi: navigator.userAgent
+        })
+      }).catch(() => {});
+    }
+
+    window.addEventListener("load", () => {
+      recordAction("Site Açıldı", "Tülay romantik giriş ekranına giriş yaptı");
+    });
+
+    function goStep(stepNumber, logLabel) {
+      document.querySelectorAll(".step-screen").forEach(el => el.classList.remove("active"));
+      document.getElementById(`step${stepNumber}`).classList.add("active");
+      recordAction(logLabel, `Adım ${stepNumber} ekranına geçildi`);
+    }
+
+    // Mühürlü Zarf Açılış Animasyonu
+    function openEnvelope() {
+      if (envelopeOpened) {
+        goStep(5, "Mühürlü Zarf: Mektubu Açtı");
+        return;
+      }
+      envelopeOpened = true;
+      const env = document.getElementById("envelopeBox");
+      env.classList.add("opened");
+      recordAction("4. Ekran: Mühürlü Zarfı Kırdı", "Mektup açılıyor...");
+
+      setTimeout(() => {
+        document.querySelectorAll(".step-screen").forEach(el => el.classList.remove("active"));
+        document.getElementById("step5").classList.add("active");
+      }, 750);
+    }
+
+    // Hayır butonu etkileşimi
+    function rejectAttempt() {
+      noClickCount++;
+      const promptEl = document.getElementById("dynamicPrompt");
+      const yesBtn = document.getElementById("yesBtn");
+      const noBtn = document.getElementById("noBtn");
+
+      const msgIndex = Math.min(noClickCount - 1, persuasionMessages.length - 1);
+      const btnIndex = Math.min(noClickCount - 1, noButtonTexts.length - 1);
+
+      const currentPromptText = persuasionMessages[msgIndex];
+      const currentNoBtnText = noButtonTexts[btnIndex];
+
+      promptEl.style.opacity = 0;
+      promptEl.style.transform = "translateY(6px)";
+      setTimeout(() => {
+        promptEl.textContent = currentPromptText;
+        promptEl.style.opacity = 1;
+        promptEl.style.transform = "translateY(0)";
+      }, 180);
+
+      noBtn.textContent = currentNoBtnText;
+
+      yesScale += 0.12;
+      noScale = Math.max(0.55, noScale - 0.06);
+
+      yesBtn.style.transform = `scale(${yesScale})`;
+      yesBtn.style.boxShadow = `0 12px ${28 + noClickCount * 4}px rgba(248, 218, 209, 0.55)`;
+      noBtn.style.transform = `scale(${noScale})`;
+
+      if (noClickCount >= 5) {
+        const randomX = (Math.random() - 0.5) * 90;
+        const randomY = (Math.random() - 0.5) * 40;
+        noBtn.style.transform = `translate(${randomX}px, ${randomY}px) scale(${noScale})`;
+      }
+
+      recordAction(
+        `HAYIR Butonuna Basıldı (${noClickCount}. kez)`,
+        `Buton metni: "${currentNoBtnText}" | Ekrandaki yazı: "${currentPromptText}"`
+      );
+    }
+
+    // Evet butonu -> Final & Kayan Yıldızlar
+    function acceptStart() {
+      recordAction(
+        "EVET, YENİDEN BAŞLAYALIM ❤️ Butonuna Basıldı!",
+        `Toplam ${noClickCount} kez 'Hayır' denemesinden sonra kabul etti.`
+      );
+
+      document.querySelectorAll(".step-screen").forEach(el => el.classList.remove("active"));
+      document.getElementById("step6").classList.add("active");
+      startShootingStars();
+    }
+
+    // Gizli Yönetici Paneli (Sağ üst kalbe 3 kez tıklayınca açılır)
+    let secretClicks = 0;
+    let secretTimer = null;
+    document.getElementById("secretHeart").addEventListener("click", () => {
+      secretClicks++;
+      clearTimeout(secretTimer);
+      secretTimer = setTimeout(() => { secretClicks = 0; }, 1000);
+
+      if (secretClicks >= 3) {
+        secretClicks = 0;
+        document.getElementById("logModal").classList.add("open");
+      }
+    });
+
+    function updateLocalLogUI() {
+      const listEl = document.getElementById("logList");
+      listEl.innerHTML = sessionLogs.map((item, idx) => `
+        <div class="log-item">
+          <strong>#${idx + 1} [${item.zaman}]</strong><br/>
+          Eylem: ${item.eylem}<br/>
+          ${item.detay ? `<span>Detay: ${item.detay}</span>` : ""}
+        </div>
+      `).join("");
+    }
+
+    // =========================================================================
+    // IŞIK TOZLARI & KAYAN YILDIZLAR (SHOOTING STARS)
+    // =========================================================================
+    const canvas = document.getElementById("starCanvas");
+    const ctx = canvas.getContext("2d");
+    let width, height;
+    let stars = [];
+    let shootingStars = [];
+    let shootingActive = false;
+
+    function resizeCanvas() {
+      width = canvas.width = window.innerWidth;
+      height = canvas.height = window.innerHeight;
+    }
+    window.addEventListener("resize", resizeCanvas);
+    resizeCanvas();
+
+    // Süzülen romantik ışık tozları
+    for (let i = 0; i < 85; i++) {
+      stars.push({
+        x: Math.random() * width,
+        y: Math.random() * height,
+        radius: Math.random() * 1.6 + 0.3,
+        alpha: Math.random() * 0.65 + 0.1,
+        alphaSpeed: Math.random() * 0.015 + 0.004,
+        driftY: -(Math.random() * 0.25 + 0.05),
+        driftX: (Math.random() - 0.5) * 0.15
+      });
+    }
+
+    class ShootingStar {
+      constructor() {
+        this.reset();
+      }
+      reset() {
+        this.x = Math.random() * width * 1.25;
+        this.y = Math.random() * height * 0.35 - 60;
+        this.len = Math.random() * 130 + 70;
+        this.speed = Math.random() * 9 + 7;
+        this.size = Math.random() * 2 + 0.9;
+        this.angle = Math.PI / 4;
+        this.opacity = 1;
+      }
+      update() {
+        this.x -= Math.cos(this.angle) * this.speed;
+        this.y += Math.sin(this.angle) * this.speed;
+        this.opacity -= 0.011;
+        if (this.opacity <= 0 || this.x < -120 || this.y > height + 120) {
+          this.reset();
+        }
+      }
+      draw() {
+        ctx.save();
+        const tailX = this.x + Math.cos(this.angle) * this.len;
+        const tailY = this.y - Math.sin(this.angle) * this.len;
+
+        const grad = ctx.createLinearGradient(this.x, this.y, tailX, tailY);
+        grad.addColorStop(0, `rgba(255, 240, 235, ${this.opacity})`);
+        grad.addColorStop(0.35, `rgba(228, 175, 160, ${this.opacity * 0.75})`);
+        grad.addColorStop(1, "rgba(228, 175, 160, 0)");
+
+        ctx.strokeStyle = grad;
+        ctx.lineWidth = this.size;
+        ctx.lineCap = "round";
+        ctx.beginPath();
+        ctx.moveTo(this.x, this.y);
+        ctx.lineTo(tailX, tailY);
+        ctx.stroke();
+
+        ctx.fillStyle = `rgba(255, 248, 245, ${this.opacity})`;
+        ctx.beginPath();
+        ctx.arc(this.x, this.y, this.size * 1.4, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+      }
+    }
+
+    function startShootingStars() {
+      if (shootingActive) return;
+      shootingActive = true;
+      for (let i = 0; i < 16; i++) {
+        setTimeout(() => {
+          shootingStars.push(new ShootingStar());
+        }, i * 220);
+      }
+    }
+
+    function animate() {
+      ctx.clearRect(0, 0, width, height);
+
+      stars.forEach(s => {
+        s.alpha += s.alphaSpeed;
+        if (s.alpha > 0.85 || s.alpha < 0.1) s.alphaSpeed *= -1;
+        s.y += s.driftY;
+        s.x += s.driftX;
+        if (s.y < -10) s.y = height + 10;
+        if (s.x < -10) s.x = width + 10;
+        if (s.x > width + 10) s.x = -10;
+
+        ctx.fillStyle = `rgba(248, 218, 209, ${Math.abs(s.alpha)})`;
+        ctx.beginPath();
+        ctx.arc(s.x, s.y, s.radius, 0, Math.PI * 2);
+        ctx.fill();
+      });
+
+      if (shootingActive) {
+        shootingStars.forEach(ss => {
+          ss.update();
+          ss.draw();
+        });
+      }
+
+      requestAnimationFrame(animate);
+    }
+
+    animate();
+  </script>
+</body>
+</html>
